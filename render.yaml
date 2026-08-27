@@ -26,12 +26,3 @@ services:
         value: https://kaushalsetu-frontend.onrender.com
       - key: ENVIRONMENT
         value: production
-
-  - type: static_site
-    name: kaushalsetu-frontend
-    rootDir: .
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://kaushalsetu-api.onrender.com
