@@ -1,5 +1,9 @@
+databases:
+  - name: kaushalsetu-db
+    databaseName: kaushalsetu
+    plan: free
+
 services:
-  # Backend API
   - type: web
     name: kaushalsetu-api
     runtime: python
@@ -23,7 +27,6 @@ services:
       - key: ENVIRONMENT
         value: production
 
-  # Frontend
   - type: static_site
     name: kaushalsetu-frontend
     rootDir: .
