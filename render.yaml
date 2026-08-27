@@ -1,10 +1,9 @@
 services:
   - type: web
     name: kaushalsetu-api
-    runtime: python
+    runtime: docker
     rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: python scripts/seed_data.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: DATABASE_URL
         value: sqlite:///kaushalsetu.db
