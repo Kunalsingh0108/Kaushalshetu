@@ -1,10 +1,4 @@
 services:
-  # PostgreSQL Database
-  - type: pg
-    name: kaushalsetu-db
-    database: kaushalsetu
-    plan: free
-
   # Backend API
   - type: web
     name: kaushalsetu-api
