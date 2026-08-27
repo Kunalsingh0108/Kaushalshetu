@@ -1,271 +1,219 @@
 # KaushalSetu
 
-**"Bridging Skills to Sustainable Employment"**
+**Bridging Skills to Sustainable Employment**
 
-AI-powered Skill-to-Employment Intelligence Platform for government skill-development programmes.
+KaushalSetu is a longitudinal skill-to-employment intelligence platform built for government skill-development programmes. It answers one core question: *What happened to the people we trained?*
 
-> SIH 26135 — Longitudinal employment-outcome intelligence platform that tracks trainees from enrollment through training, certification, employment, and retention.
+The platform follows a trainee from enrolment through training, certification, first employment, and up to 365-day retention — combining training data, employer feedback, skill alignment, and labour-market demand to surface actionable insights for government stakeholders.
+
+> **Smart India Hackathon 26135** — Team project
 
 ---
 
-## Architecture
+## What It Does
+
+- **Tracks** trainees across their entire journey — from classroom to career
+- **Connects** trainers with employers through a structured feedback system
+- **Analyses** skill gaps by comparing training content with real job requirements
+- **Predicts** employment and retention outcomes using data-driven models
+- **Recommends** curriculum improvements based on employer feedback and market demand
+
+The platform serves four user roles — State Admin, District Admin, Trainer, and Employer — each with a tailored dashboard showing only what they need.
+
+---
+
+## How It Works
 
 ```
-React (Vite) → Axios REST API → FastAPI → Service Layer → SQLAlchemy → PostgreSQL
+Trainer adds trainee → Trainee completes training → Gets employed
+→ Trainer requests employer feedback → Employer rates skills and training
+→ Skill Gap Engine recalculates → Alerts and recommendations generated
+→ State/District dashboards update with new intelligence
 ```
+
+Everything flows through the backend. The trainer never directly contacts the employer — the system mediates the entire feedback loop.
+
+---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 19, Vite 8, Tailwind CSS v4, Recharts |
-| Backend | Python 3.11+, FastAPI, SQLAlchemy 2.x |
-| Database | PostgreSQL (via Alembic migrations) |
-| Auth | JWT + bcrypt password hashing |
-| ML | scikit-learn (employment/retention prediction) |
-| Deployment | Render (Static Site + Web Service + PostgreSQL) |
+| Layer | What |
+|-------|------|
+| Frontend | React 19, Vite 8, Tailwind CSS, Recharts |
+| Backend | FastAPI, SQLAlchemy, Pydantic |
+| Database | PostgreSQL (SQLite for local dev) |
+| Auth | JWT tokens with bcrypt password hashing |
+| ML Layer | Heuristic employment and retention predictions |
+| Deploy | Render (static site + web service + managed DB) |
+
+---
+
+## Getting Started
+
+### What You Need
+
+- Python 3.11 or higher
+- Node.js 18 or higher
+- PostgreSQL 14+ (or just use SQLite for local development)
+
+### Backend
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate        # Windows: venv/Scripts/activate
+pip install -r requirements.txt
+cp .env.example .env
+python scripts/seed_data.py
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+The API runs at `http://localhost:8000`. Explore all endpoints at `http://localhost:8000/docs`.
+
+### Frontend
+
+From the project root:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+---
+
+## Demo Accounts
+
+All passwords are `demo123`:
+
+| Role | Email |
+|------|-------|
+| Super Admin | `superadmin@kaushalsetu.demo` |
+| State Admin | `state.admin@kaushalsetu.demo` |
+| District Admin | `district.pune@kaushalsetu.demo` |
+| Trainer | `trainer@kaushalsetu.demo` |
+| Employer | `employer@kaushalsetu.demo` |
 
 ---
 
 ## Project Structure
 
 ```
-kaushalsetu/
-├── frontend/          (root)
-│   ├── src/
-│   │   ├── components/    # Reusable UI components
-│   │   ├── pages/         # Page-level screens
-│   │   ├── services/      # API layer (Axios)
-│   │   ├── context/       # Auth context
-│   │   ├── hooks/         # Reusable hooks
-│   │   └── data/          # Legacy mock data
-│   ├── package.json
-│   └── vite.config.js
+.
+├── src/                    # React frontend
+│   ├── components/         # Shared UI components
+│   ├── pages/              # Page-level views
+│   ├── services/           # API client (Axios)
+│   ├── context/            # Auth context and role routing
+│   └── hooks/              # Custom React hooks
 │
 ├── backend/
 │   ├── app/
-│   │   ├── core/          # Config, security, permissions
-│   │   ├── database/      # Connection, base
-│   │   ├── models/        # SQLAlchemy models (22+)
-│   │   ├── schemas/       # Pydantic v2 schemas
-│   │   ├── routers/       # API endpoints
-│   │   ├── services/      # Business logic
-│   │   ├── analytics/     # Metrics calculation
-│   │   ├── ml/            # ML prediction models
-│   │   └── utils/         # Pagination, audit
-│   ├── scripts/           # Seed data generation
-│   ├── tests/             # Backend tests
+│   │   ├── core/           # Config, auth, permissions
+│   │   ├── database/       # SQLAlchemy engine and session
+│   │   ├── models/         # Database models
+│   │   ├── schemas/        # Pydantic request/response schemas
+│   │   ├── routers/        # API endpoint definitions
+│   │   ├── services/       # Business logic and intelligence engines
+│   │   ├── analytics/      # Metrics calculation
+│   │   └── ml/             # Employment and retention predictions
+│   ├── scripts/            # Database seeding
+│   ├── tests/              # API tests
 │   ├── requirements.txt
-│   ├── Dockerfile
-│   └── alembic/           # Database migrations
+│   └── Dockerfile
 │
-├── render.yaml        # Render deployment config
+├── render.yaml             # One-click Render deployment
 └── README.md
 ```
 
 ---
 
-## Quick Start
+## Key Features
 
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- PostgreSQL 14+
+### Role-Based Dashboards
 
-### Backend Setup
+Each user sees a dashboard tailored to their role:
 
-```bash
-cd backend
+- **State Admin** — State-wide KPIs, district comparisons, programme rankings, skill gap map
+- **District Admin** — District-specific metrics, local programme performance, provider comparisons
+- **Trainer** — Assigned trainees, training progress, feedback request management
+- **Employer** — Pending feedback requests, trainee evaluations, course ratings
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+### Trainer → Employer Feedback Loop
 
-# Install dependencies
-pip install -r requirements.txt
+This is the core intelligence flow:
 
-# Configure environment
-cp .env.example .env
-# Edit .env with your DATABASE_URL
+1. Trainer opens a trainee profile
+2. Clicks "Request Employer Feedback" and selects the feedback type (30-day, 90-day, etc.)
+3. The system creates a notification for the employer
+4. Employer logs in, sees the request, and submits detailed ratings
+5. The Skill Gap Engine automatically recalculates skill gaps
+6. Alerts and recommendations regenerate based on the new data
+7. Government dashboards reflect the updated intelligence
 
-# Create tables and seed data
-python scripts/seed_data.py
+### Skill Gap Intelligence
 
-# Start the server
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
+The engine compares four signals for every skill:
 
-### Frontend Setup
+- **Training coverage** — Does the programme teach this skill?
+- **Job requirements** — Do employers need this skill?
+- **Employer feedback** — Are trainees missing this skill on the job?
+- **Labour-market demand** — Is there market demand for this skill?
 
-```bash
-cd frontend  # or root if running from root
+Skills with high gaps are flagged as priority for curriculum improvement.
 
-# Install dependencies
-npm install
+### ML Predictions
 
-# Configure API URL
-echo "VITE_API_BASE_URL=http://localhost:8000" > .env
+- **Employment Prediction** — Probability of a trainee finding a job, based on programme performance and individual metrics
+- **Retention Prediction** — Likelihood of a trainee staying employed at 180 days
 
-# Start development server
-npm run dev
-```
-
-The frontend runs at `http://localhost:5173` and the backend at `http://localhost:8000`.
+Both are labelled as predictions, not guarantees.
 
 ---
 
-## Environment Variables
+## API Endpoints
 
-### Backend (.env)
-```
-DATABASE_URL=postgresql://user:password@localhost:5432/kaushalsetu
-JWT_SECRET=your-secret-key
-JWT_ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=60
-CORS_ORIGINS=http://localhost:5173
-ENVIRONMENT=development
-```
-
-### Frontend (.env)
-```
-VITE_API_BASE_URL=http://localhost:8000
-```
-
----
-
-## Demo Credentials
-
-| Role | Email | Password |
-|------|-------|----------|
-| **Super Admin** | `superadmin@kaushalsetu.demo` | `demo123` |
-| **State Admin** | `state.admin@kaushalsetu.demo` | `demo123` |
-| **District Admin** | `district.pune@kaushalsetu.demo` | `demo123` |
-| **Trainer** | `trainer@kaushalsetu.demo` | `demo123` |
-| **Employer** | `employer@kaushalsetu.demo` | `demo123` |
-
-> ⚠️ These are development/hackathon credentials only.
-
----
-
-## Demo Trainee
-
-**Trainee Code:** C004821
-**District:** Pune
-**Programme:** Data Analytics
-**Status:** Employed
-**Role:** Junior Data Analyst
-
-| Metric | Value |
-|--------|-------|
-| Attendance | 91% |
-| Assessment Score | 84% |
-| Time to Job | 32 days |
-| Technical Rating | 4/5 |
-| Training Skills | Python, SQL, Excel, Power BI |
-| Job Requirements | Python, SQL, Excel, Power BI, Cloud Computing |
-| Skill Gap Identified | Cloud Computing (HIGH gap) |
-
----
-
-## API Documentation
-
-Once the backend is running:
-- **Swagger UI:** `http://localhost:8000/docs`
-- **ReDoc:** `http://localhost:8000/redoc`
-
-### Key Endpoints
+The backend exposes a REST API with full Swagger documentation at `/docs`.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/auth/login` | Login and get JWT |
-| GET | `/api/auth/me` | Get current user |
-| GET | `/api/dashboard/state` | State-level analytics |
-| GET | `/api/dashboard/district` | District analytics |
+| POST | `/api/auth/login` | Authenticate and get a JWT |
+| GET | `/api/dashboard/state` | State-level analytics dashboard |
+| GET | `/api/dashboard/district` | District-level dashboard |
 | GET | `/api/dashboard/trainer` | Trainer dashboard |
 | GET | `/api/dashboard/employer` | Employer dashboard |
-| GET | `/api/trainees` | List trainees (paginated) |
-| GET | `/api/trainees/{id}` | Trainee detail |
-| GET | `/api/trainees/{id}/timeline` | Trainee lifecycle timeline |
+| GET | `/api/trainees` | List trainees with pagination |
+| GET | `/api/trainees/{id}` | Trainee detail and timeline |
+| POST | `/api/trainer/trainees` | Add a new trainee |
+| POST | `/api/trainer/feedback-requests` | Request employer feedback |
+| GET | `/api/employer/feedback-requests` | View pending feedback |
+| POST | `/api/employer/feedback` | Submit feedback ratings |
 | GET | `/api/programmes` | List programmes |
-| GET | `/api/programmes/{id}` | Programme detail |
 | GET | `/api/skills/gaps` | Skill gap analysis |
-| GET | `/api/skills/match` | Skill matching |
-| GET | `/api/alerts` | List alerts |
-| GET | `/api/alerts/recommendations` | List recommendations |
+| GET | `/api/alerts` | System-generated alerts |
+| GET | `/api/alerts/recommendations` | Actionable recommendations |
 | POST | `/api/ml/predict/employment` | Employment prediction |
 | POST | `/api/ml/predict/retention` | Retention prediction |
+| GET | `/api/notifications` | In-app notifications |
 | GET | `/health` | Health check |
 
 ---
 
-## Database
+## Deployment
 
-### Key Tables
-- **users** — Platform users with role-based access
-- **districts** — Maharashtra districts
-- **organisations** — Training providers and employers
-- **trainees** — Individual trainee records (anonymised)
-- **programmes** — Training programmes
-- **attendance** — Daily attendance records
-- **assessments** — Assessment scores
-- **certifications** — Certificate records
-- **employment** — Employment records
-- **employment_followups** — 30/90/180/365-day retention
-- **employer_feedback** — Employer skill ratings
-- **skills** — Canonical skill ontology
-- **skill_aliases** — Skill name aliases
-- **programme_skills** — Programme-skill mapping
-- **labour_market_demand** — Regional skill demand
-- **skill_gap_analysis** — Computed skill gaps
-- **alerts** — Generated alerts
-- **recommendations** — Generated recommendations
-- **audit_logs** — Activity audit trail
+The project includes a `render.yaml` blueprint for one-click deployment on Render.
 
-### Migrations
+1. Push this repo to GitHub
+2. On Render, click **New** → **Blueprint**
+3. Connect your GitHub repo
+4. Render detects `render.yaml` and provisions all three services:
+   - PostgreSQL database (managed)
+   - Backend API (Python web service)
+   - Frontend (static site)
+5. The backend auto-seeds the database on first deploy
 
-```bash
-cd backend
-alembic revision --autogenerate -m "description"
-alembic upgrade head
-```
-
-### Seed Data
-
-```bash
-cd backend
-python scripts/seed_data.py
-```
-
-Generates 10,000 synthetic trainees with realistic correlations.
-
----
-
-## User Roles
-
-| Role | Access Level |
-|------|-------------|
-| **SUPER_ADMIN** | Full platform access, all data, user management |
-| **STATE_ADMIN** | State-level analytics, programme comparison |
-| **DISTRICT_ADMIN** | District-level data only |
-| **TRAINER** | Assigned programmes, trainee management |
-| **EMPLOYER** | Associated trainees, feedback submission |
-
----
-
-## Deployment (Render)
-
-1. Push to GitHub
-2. Connect to Render
-3. Deploy backend as Web Service (Docker)
-4. Deploy frontend as Static Site
-5. Create PostgreSQL database
-6. Run seed script after deployment
-
-```bash
-# After deployment, seed the database
-ssh into backend or use Render shell:
-python scripts/seed_data.py
-```
+For detailed instructions, see [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md).
 
 ---
 
@@ -278,24 +226,12 @@ pytest tests/ -v
 
 ---
 
-## Business Flow
+## A Note on Data
 
-```
-Trainee → Training → Skills Taught → Completion → First Employment
-→ Employer Feedback → Job Relevance → Retention → Skill Alignment
-→ Labour Market Demand → Skill Gap → AI/Analytics → Alert
-→ Recommendation → Government Action
-```
+This application uses **synthetic data** generated for demonstration purposes. The 10,000 trainee records are algorithmically generated with realistic correlations — higher attendance leads to higher completion probability, better skill alignment leads to better employment outcomes, and so on.
+
+No real personal data, Aadhaar numbers, or bank account information is used or required.
 
 ---
 
-## ⚠️ Demo Data Notice
-
-This application uses **synthetic data** for demonstration purposes only.
-All data is clearly labelled as demo data within the application.
-
-No Aadhaar or unnecessary personal identifiers are required.
-
----
-
-*Built for SIH 26135 • KaushalSetu v1.0*
+*Built for Smart India Hackathon 26135*
