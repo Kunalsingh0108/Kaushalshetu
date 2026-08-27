@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+/* ========================================
+   KAUSHALSETU — Memphis Design System
+   ======================================== */
+
+@theme {
+  /* Colors */
+  --color-cream: #F5EFE2;
+  --color-ink: #17140D;
+  --color-teal: #12B3A4;
+  --color-coral: #FF5B57;
+  --color-mustard: #FFC531;
+  --color-violet: #6B5BE6;
+  --color-sky: #3AA0FF;
+  --color-white: #FFFFFF;
+
+  /* Semantic */
+  --color-bg: #F5EFE2;
+  --color-card: #FFFFFF;
+  --color-surface: #F5EFE2;
+
+  /* Typography */
+  --font-bricolage: 'Bricolage Grotesque', Georgia, serif;
+  --font-dm: 'DM Sans', system-ui, sans-serif;
+
+  /* Shadows - Memphis hard offset */
+  --shadow-memphis-lg: 8px 8px 0 #17140D;
+  --shadow-memphis-md: 5px 5px 0 #17140D;
+  --shadow-memphis-sm: 3px 3px 0 #17140D;
+
+  /* Border widths */
+  --border-memphis: 3px;
+
+  /* Border radius */
+  --radius-card: 22px;
+  --radius-chip: 50px;
+  --radius-btn: 12px;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-dm);
+    font-size: 16px;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-bricolage);
+    font-weight: 800;
+    color: var(--color-ink);
+    line-height: 1.1;
+  }
+}
+
+/* ========================================
+   MEMPHIS COMPONENT CLASSES
+   ======================================== */
+
+.memphis-card {
+  background: var(--color-card);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-memphis-lg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.memphis-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.memphis-card-sm {
+  background: var(--color-card);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-memphis-md);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.memphis-card-sm:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.memphis-card-static {
+  background: var(--color-card);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-memphis-lg);
+}
+
+/* Buttons */
+.memphis-btn {
+  font-family: var(--font-dm);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.memphis-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.btn-primary {
+  background: var(--color-coral);
+  color: var(--color-white);
+  box-shadow: var(--shadow-memphis-md);
+}
+.btn-primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.btn-secondary {
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-memphis-md);
+}
+.btn-secondary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.btn-ai {
+  background: var(--color-violet);
+  color: var(--color-white);
+  box-shadow: var(--shadow-memphis-md);
+}
+.btn-ai:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.btn-success {
+  background: var(--color-teal);
+  color: var(--color-white);
+  box-shadow: var(--shadow-memphis-md);
+}
+.btn-success:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+/* Marker highlights */
+
+
+
+
+
+
+
+
+/* Chips */
+.memphis-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-chip);
+  font-family: var(--font-dm);
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Status chips */
+.chip-healthy {
+  background: #d4f5f2;
+  color: #0d7a6f;
+  border-color: #0d7a6f;
+}
+
+.chip-attention {
+  background: #fff3d1;
+  color: #8a6d00;
+  border-color: #8a6d00;
+}
+
+.chip-critical {
+  background: #ffe0df;
+  color: #b33030;
+  border-color: #b33030;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.5s ease-out both; }
+.animate-fade-in { animation: fade-in 0.4s ease-out both; }
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border-radius: 4px;
+  border: 1px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.font-bricolage {
+  font-family: var(--font-bricolage);
+}
+
+.font-dm {
+  font-family: var(--font-dm);
+}
+
+.text-ink { color: var(--color-ink); }
+.bg-cream { background-color: var(--color-cream); }
+.bg-card { background-color: var(--color-card); }
+
+/* Table styles */
+.memphis-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-dm);
+}
+
+.memphis-table thead th {
+  background: var(--color-cream);
+  border-bottom: 3px solid var(--color-ink);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+.memphis-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 2px solid #e8e2d5;
+  font-size: 14px;
+}
+
+.memphis-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.memphis-table tbody tr:hover {
+  background: #faf7f2;
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+
+@media (max-width: 1023px) {
+  .memphis-card, .memphis-card-static {
+    box-shadow: var(--shadow-memphis-md);
+  }
+  .memphis-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-memphis-md);
+  }
+  .memphis-table thead th {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  .memphis-table tbody td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 639px) {
+  .memphis-card, .memphis-card-static {
+    border-radius: 16px;
+  }
+  .memphis-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .memphis-chip {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (pointer: coarse) {
+  .memphis-btn { min-height: 44px; }
+  .memphis-chip { min-height: 36px; }
+  nav a { min-height: 44px; display: flex; align-items: center; }
+}
