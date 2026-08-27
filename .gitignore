@@ -32,3 +32,6 @@ backend/**/__pycache__/
 
 # Database files
 *.db
+
+# Freebuff internal
+.freebuff/
