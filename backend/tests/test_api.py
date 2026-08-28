@@ -4,7 +4,13 @@ Tests for authentication, RBAC, and core endpoints.
 """
 import pytest
 from fastapi.testclient import TestClient
-from app.main import app
+from app.main import app, on_startup
+
+
+@pytest.fixture(scope="session", autouse=True)
+def initialize_database():
+    on_startup()
+
 
 client = TestClient(app)
 

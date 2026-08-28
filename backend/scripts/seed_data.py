@@ -155,17 +155,17 @@ def generate_assessment(quality_factor):
     return max(20, min(99, round(base, 1)))
 
 
-def create_data():
+def create_data(reset: bool = False):
     db = SessionLocal()
     try:
-        # For SQLite, drop and recreate all tables for a fresh seed
-        if settings.DATABASE_URL.startswith("sqlite"):
+        if reset:
+            print("Dropping existing tables...")
             Base.metadata.drop_all(bind=engine)
         Base.metadata.create_all(bind=engine)
 
-        # Skip seeding if data already exists (safe for Render re-deploys)
+        # Skip seeding if data already exists (safe for Render re-deploys and restarts)
         existing = db.query(District).first()
-        if existing:
+        if existing and not reset:
             print("Database already seeded, skipping.")
             return
 
@@ -757,16 +757,18 @@ def create_data():
         print(f"   Demo password: demo123")
 
     except Exception as e:
-        print(f"\n❌ Error: {e}")
+        print(f"\n[ERROR] Error seeding database: {e}")
         import traceback
         traceback.print_exc()
         db.rollback()
+        raise
     finally:
         db.close()
 
 
 if __name__ == "__main__":
-    # Tables are created inside create_data() for SQLite
-    if not settings.DATABASE_URL.startswith("sqlite"):
-        Base.metadata.create_all(bind=engine)
-    create_data()
+    import argparse
+    parser = argparse.ArgumentParser(description="Seed KaushalSetu demo data")
+    parser.add_argument("--reset", action="store_true", help="Drop existing tables before seeding")
+    args = parser.parse_args()
+    create_data(reset=args.reset)

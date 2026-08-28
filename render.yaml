@@ -13,7 +13,6 @@ services:
     runtime: python
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     plan: free
@@ -29,7 +28,7 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "60"
       - key: CORS_ORIGINS
-        value: http://localhost:5173
+        value: https://kaushalsetu-frontend.onrender.com,http://localhost:5173
       - key: ENVIRONMENT
         value: production
 
@@ -48,4 +47,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        value: 
+        value: https://kaushalsetu-api.onrender.com

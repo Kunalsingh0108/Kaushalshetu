@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.database.base import Base
 from app.database.connection import engine
+from scripts.seed_data import create_data
 
 # Import all models to ensure they are registered
 import app.models  # noqa: F401
@@ -46,10 +47,11 @@ app.include_router(trainer.router)
 app.include_router(employer.router)
 
 
-# Create tables (for development; use alembic in production)
+# Create tables and auto-seed demo data if empty
 @app.on_event("startup")
 def on_startup():
     Base.metadata.create_all(bind=engine)
+    create_data()
 
 
 # Notifications endpoint
